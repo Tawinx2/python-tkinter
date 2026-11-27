@@ -1,4 +1,20 @@
-import tkinter as tk 
+import tkinter as tk
+import tkinter.messagebox as msgbox 
+import tkinter.filedialog as fdg
+
+def Openfile():
+    path = fdg.askopenfilename()
+    if path:
+       with open(path, "r", encoding = "utf-8") as file:
+            content = file.read()
+            print(content)
+
+def Exit(even = None):
+    massagebox = msgbox.askquestion("Exit Program", "คุณต้องการออกจากโปรแกรมหรือไม่?")
+    if massagebox == "yes":
+        WindowApp.quit()
+
+
 
 # หน้าต่างแอพ
 WindowApp = tk.Tk()
@@ -6,6 +22,7 @@ WindowApp.title("Menu Program")
 WindowApp.geometry("380x300+570+250")
 WindowApp.configure(background="#f5f4f1")
 
+WindowApp.bind("<Escape>", Exit)
 
 # เมนูเพิ่มเติมของ Zoom
 MenuOption = tk.Menu(tearoff=False)
@@ -22,11 +39,11 @@ MenuItem_View.add_command(label="Status")
 # เมนูย่อยของ File
 MenuItem_File = tk.Menu(tearoff=False)
 MenuItem_File.add_command(label="New")
-MenuItem_File.add_command(label="Open")
+MenuItem_File.add_command(label="Open", comman =Openfile)
 MenuItem_File.add_separator()
 MenuItem_File.add_command(label="Print")
 MenuItem_File.add_separator()
-MenuItem_File.add_command(label="Exit")
+MenuItem_File.add_command(label="Exit", command=Exit)
 
 
 # เมนูย่อยของ Edit
